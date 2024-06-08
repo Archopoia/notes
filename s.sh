@@ -7,7 +7,7 @@
 
 
 # Add all changes to git
-git add TasksNr1.go
+git add TasksNr3.go
 
 # Commit the changes with a message
 git commit -m "auto acp"
