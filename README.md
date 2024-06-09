@@ -6,13 +6,13 @@ The Notes Tool is a command-line application that allows users to manage a colle
 To use the Notes Tool, run the program with a collection name as an argument. If the collection does not exist, it will be created. You can also use the help command to display the help message.
 
 ### Basic Commands
-#### Help:
+- **Help:**
 ```
 ./notestool help
 ```
 Displays the help message with instructions on how to use the tool.
 
-Open/Create a Collection:
+- **Open/Create a Collection:**
 ```
 ./notestool MyNotes
 ```
