@@ -10,7 +10,7 @@ import (
 	"time"           // Provides time functionality, used for generating timestamps
 )
 
-// Note structure holding the details of a single note
+// Note structure holding the details of a single note.
 type Note struct {
 	Title     string   // Title of the note
 	Content   string   // Content of the note

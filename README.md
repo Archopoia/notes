@@ -101,7 +101,7 @@ The password hash is stored in a file named after the collection, with the `.pwd
 If your password for the collection is "mypassword", it will be converted into a hash and saved. This way, even if someone accesses the password file, they cannot see your actual password.
 
 #### Example of Note Storage
-When you add a note, it is saved in the encrypted format mentioned above. For instance, a note might be stored as:
+When you add a note, it is saved in the encrypted format mentioned above. For instance, a note might be stored as :
 ```
 U29tZVRpdGxlfVNvbWUgQ29udGVudHx0aW1lc3RhbXB8dGFncw==
 ```
