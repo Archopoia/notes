@@ -53,53 +53,56 @@ Once a collection is opened, the following options are available:
 
 ### Explanation of how the data is stored
 #### Overview
-The Notes Tool stores data in text files, ensuring that each collection is kept in its own separate file. This approach helps in managing multiple collections and maintaining data organization and security.
+The Notes Tool stores data in text files to help manage and organize multiple collections securely. Each collection has its own separate file.
 
 #### Note Storage
-Each collection is saved as a text file with the .txt extension. The file's name corresponds to the collection's name. For instance, a collection named "MyNotes" will be stored in a file called MyNotes.txt.
+Each collection is saved as a text file with the `.txt` extension. The name of the file matches the name of the collection. For example, if your collection is named "MyNotes", it will be saved in a file called `MyNotes.txt`.
+
 
 ##### Format
 Each note is stored in the following format:
 - Title: The title of the note.
 - Content: The main text content of the note.
-- Timestamp: The date and time when the note was created or last modified, formatted according to the RFC3339 standard.
+- Timestamp: The date and time when the note was created or last modified.
 - Tags: A list of tags associated with the note, separated by commas.
 
-These fields are concatenated into a single string, separated by the | character. This string is then encrypted before being stored in the file to ensure data security.
+These details are combined into one line of text, with each part separated by a `|` character. Before saving this line to the file, it is encrypted to keep the information secure.
 
 ##### Encryption
-Notes are encrypted using a simple XOR encryption method combined with base64 encoding. This process transforms the note data into an encoded string that is not readable in plain text.
+Encryption is a way to convert the note into a code so that it cannot be easily read by others. The Notes Tool uses a simple method called XOR encryption, combined with another method called base64 encoding. This process scrambles the text so that it looks like a random string of characters.
 
 ##### Example:
-A note with the following details:
+Let's say you have a note with these details:
 
 - Title: "Sample Note"
 - Content: "This is a sample note."
 - Timestamp: "2024-06-09T12:34:56Z"
 - Tags: "sample, test"
 
-Before encryption, the combined string will look like this:
+Before encryption, this note (combined strings) will look like this:
 ```
 Sample Note|This is a sample note.|2024-06-09T12:34:56Z|sample, test
 ```
 
-After encryption and base64 encoding, it might be stored as:
+After encryption and (base64) encoding, it might be stored as:
 ```
 U29tZVRpdGxlfVNvbWUgQ29udGVudHx0aW1lc3RhbXB8dGFncw==
 ```
+This encoded string represents the encrypted version of your note.
+
 
 #### Password Management
-Passwords are used to secure each collection. When a password is set or changed, it is hashed using the SHA256 algorithm and saved in a file with the .pwd extension.
+To protect each collection, you can set a password. The password is not stored directly; instead, it is transformed into a hash using a method called SHA256. This hash is then saved in a separate file with the `.pwd` extension.
 
 ##### Storage
-The password hash is stored in a file named after the collection, with the .pwd extension. For example, the password for "MyNotes" will be stored in a file called MyNotes.pwd.
+The password hash is stored in a file named after the collection, with the `.pwd` extension. For example, the password for "MyNotes" will be stored in a file called `MyNotes.pwd`.
 
 ##### Example:
-If the password for a collection is "mypassword", its SHA256 hash will be computed and saved. This ensures that the actual password is never stored directly, enhancing security.
+If your password for the collection is "mypassword", it will be converted into a hash and saved. This way, even if someone accesses the password file, they cannot see your actual password.
 
 #### Example of Note Storage
-When a note is added, it is saved in the encrypted format described above. For instance, a note might be stored as:
+When you add a note, it is saved in the encrypted format mentioned above. For instance, a note might be stored as:
 ```
 U29tZVRpdGxlfVNvbWUgQ29udGVudHx0aW1lc3RhbXB8dGFncw==
 ```
-This string represents the base64 encoded result of the XOR encryption of the note data, ensuring that the notes are secure and not stored in plain text.
+This string is the encoded result of the encryption process, ensuring that your notes are stored securely and are not readable without the correct process to decode them.
