@@ -241,7 +241,7 @@ func encrypt(data string) string {
 	result := make([]byte, len(data)) // Create a byte slice to store the encrypted data
 	// XOR each byte of the data with the corresponding byte of the key
 	for i := range data {
-		result[i] = data[i] ^ key[i%len(key)]
+		result[i] = data[i] ^ key[i%len(key)] //This performs a bitwise XOR operation between the element at index i in data and the corresponding element in key.
 	}
 	// Return the base64 encoded string of the encrypted data
 	return base64.StdEncoding.EncodeToString(result)
@@ -254,7 +254,7 @@ func decrypt(data string) string {
 	result := make([]byte, len(decoded)) // Create a byte slice to store the decrypted data
 	// XOR each byte of the decoded data with the corresponding byte of the key
 	for i := range decoded {
-		result[i] = decoded[i] ^ key[i%len(key)]
+		result[i] = decoded[i] ^ key[i%len(key)] //This performs a bitwise XOR operation between the element at index i in data and the corresponding element in key.
 	}
 	// Return the decrypted string
 	return string(result)
@@ -276,7 +276,7 @@ func checkPassword(collection string) bool {
 
 	// Prompt user to enter the existing password
 	fmt.Print("Enter the password for this collection: ")
-	password, _ := bufio.NewReader(os.Stdin).ReadString('\n') // Read the password
+	password, _ := bufio.NewReader(os.Stdin).ReadString('\n') // Read the password. "_" is used to ignore the second return value from the ReadString method.
 	password = strings.TrimSpace(password) // Trim whitespace from the password
 	return verifyPassword(password, passwordFile) // Verify the entered password
 }
@@ -285,15 +285,15 @@ func checkPassword(collection string) bool {
 func savePassword(password, filePath string) {
 	hash := sha256.Sum256([]byte(password)) // Hash the password using SHA256
 	// Write the hashed password to the specified file
-	os.WriteFile(filePath, []byte(fmt.Sprintf("%x", hash)), 0600)
+	os.WriteFile(filePath, []byte(fmt.Sprintf("%x", hash)), 0600) // %x coverts integer as hexadecimal string
 }
 
 // verifyPassword verifies the entered password against the stored hash
 func verifyPassword(password, filePath string) bool {
 	hash := sha256.Sum256([]byte(password)) // Hash the entered password using SHA256
-	storedHash, _ := os.ReadFile(filePath) // Read the stored hash from the file
+	storedHash, _ := os.ReadFile(filePath) // Read the stored hash from the file. is used to ignore the second return value from the ReadFile method.
 	// Compare the entered hash with the stored hash
-	return string(storedHash) == fmt.Sprintf("%x", hash)
+	return string(storedHash) == fmt.Sprintf("%x", hash) // %x coverts integer as hexadecimal string
 }
 
 // changePassword changes the password for the collection
