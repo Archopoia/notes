@@ -237,7 +237,7 @@ func clearScreen() {
 // - Extra Feature : EN/DECRYPTION of notes
 // encrypt encrypts the note data using a simple XOR encryption and base64 encoding
 func encrypt(data string) string {
-	key := "simplekey" // Define a simple key for XOR encryption
+	key := "pleasegetmeoutofhere" // Define a simple key for XOR encryption
 	result := make([]byte, len(data)) // Create a byte slice to store the encrypted data
 	// XOR each byte of the data with the corresponding byte of the key
 	for i := range data {
