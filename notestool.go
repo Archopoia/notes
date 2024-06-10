@@ -177,20 +177,20 @@ func displayNotes(notes []Note) {
 
 // - Feature : SAVE/LOAD NOTES
 // loadNotes loads notes from a file
-func loadNotes(filePath string) ([]Note, error) {
+func loadNotes(filePath string) ([]Note, error) { //error: The function returns an error if something goes wrong.
 	file, err := os.Open(filePath) // Open the file
-	if err != nil {
+	if err != nil { //Tries to open the file. If it fails, it returns an error.
 		return nil, err
 	}
-	defer file.Close()
+	defer file.Close() //ensures that the file is closed when the function finishes.
 
 	var notes []Note
-	scanner := bufio.NewScanner(file) // Create a new scanner to read the file
+	scanner := bufio.NewScanner(file) // Create a new scanner to read the file line by line
 	for scanner.Scan() {
-		noteData := decrypt(scanner.Text()) // Decrypt the note data
-		parts := strings.Split(noteData, "|")
-		if len(parts) >= 4 {
-			notes = append(notes, Note{
+		noteData := decrypt(scanner.Text()) // Gets the current line (as a string) that was read by scanner.Scan(). Takes the encrypted line of text and returns the decrypted version.
+		parts := strings.Split(noteData, "|") //Split the line into parts if it finds the | character.
+		if len(parts) >= 4 { //If there are at least 4 parts (title, Content, etc.), create a Note object and add it to the list of notes.
+			notes = append(notes, Note{ //This creates a new Note object with the data from parts and adds it to the notes slice.
 				Title:     parts[0],
 				Content:   parts[1],
 				Timestamp: parts[2],
@@ -199,30 +199,30 @@ func loadNotes(filePath string) ([]Note, error) {
 		}
 	}
 	fmt.Printf("DEBUG: Loaded notes: %v\n", notes) // Debug statement to show loaded notes
-	return notes, scanner.Err()
+	return notes, scanner.Err() //Return the list of notes and any error encountered during scanning.
 }
 
 // saveNotes saves the notes to a file
-func saveNotes(notes []Note, filePath string) error {
+func saveNotes(notes []Note, filePath string) error { //error: The function returns an error if something goes wrong.
 	file, err := os.Create(filePath) // Create or truncate the file
-	if err != nil {
+	if err != nil { //Tries to open the file. If it fails, it returns an error.
 		return err
 	}
-	defer file.Close()
+	defer file.Close() //ensures that the file is closed when the function finishes.
 
 	writer := bufio.NewWriter(file) // Create a new buffered writer
-	for _, note := range notes {
-		noteData := fmt.Sprintf("%s|%s|%s|%s",
+	for _, note := range notes { //Slice and writes its data to a file after formatting and encrypting it.
+		noteData := fmt.Sprintf("%s|%s|%s|%s", //Split the line into parts if it finds the | character.
 			note.Title,
 			note.Content,
 			note.Timestamp,
-			strings.Join(note.Tags, ","))
-		_, err := writer.WriteString(encrypt(noteData) + "\n") // Encrypt and write note data
-		if err != nil {
+			strings.Join(note.Tags, ",")) //This joins the tags of the note into a single string with each tag separated by a comma.
+		_, err := writer.WriteString(encrypt(noteData) + "\n") // Encrypt and write note data. Writes the encrypted note data (with the newline) to the file.
+		if err != nil { // If there was an error, the function returns the error and stops execution.
 			return err
 		}
 	}
-	return writer.Flush() // Flush the writer
+	return writer.Flush() //Ensure all data is written to the file.
 }
 
 
