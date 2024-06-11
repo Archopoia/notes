@@ -249,7 +249,7 @@ func encrypt(data string) string {
 
 // decrypt decrypts the note data using a simple XOR decryption and base64 decoding
 func decrypt(data string) string {
-	key := "simplekey" // Define a simple key for XOR decryption
+	key := "pleasegetmeoutofhere" // Define a simple key for XOR decryption
 	decoded, _ := base64.StdEncoding.DecodeString(data) // Base64 decode the encrypted data
 	result := make([]byte, len(decoded)) // Create a byte slice to store the decrypted data
 	// XOR each byte of the decoded data with the corresponding byte of the key
